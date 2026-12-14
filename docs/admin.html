@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Vintage N°18.08</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--crema:#f4efe6;--carta:#faf7f1;--inchiostro:#2a2420;--ruggine:#b2603a;--grigio:#857b72;--linea:#ddd3c6;--verde:#5f7a5a;
+    --serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--crema);color:var(--inchiostro);font-family:var(--sans);font-size:15px;line-height:1.5;overflow-x:clip}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px}
+  header{border-bottom:1px solid var(--linea);background:var(--crema);position:sticky;top:0;z-index:5}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+  .brand{font-family:var(--serif);font-style:italic;font-size:24px}
+  .brand small{font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--ruggine);margin-left:8px}
+  h1,h2{font-family:var(--serif);font-weight:400;margin:26px 0 12px}
+  h1{font-size:34px} h2{font-size:26px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--inchiostro);background:var(--inchiostro);color:var(--carta);
+    padding:11px 18px;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;border-radius:0}
+  .btn.chiaro{background:transparent;color:var(--inchiostro)}
+  .btn.rosso{background:transparent;color:#a23a2a;border-color:#a23a2a}
+  .btn.piccolo{padding:7px 11px;font-size:11px}
+  .btn:disabled{opacity:.45;cursor:default}
+  label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--grigio);margin:14px 0 5px}
+  input,select,textarea{width:100%;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--linea);background:var(--carta);color:var(--inchiostro);border-radius:0}
+  textarea{min-height:110px;resize:vertical}
+  .riga{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0 14px}
+  .scatola{background:var(--carta);border:1px solid var(--linea);padding:18px;margin:16px 0}
+  .nota{font-size:13px;color:var(--grigio)}
+  .errore{color:#a23a2a;font-size:14px;margin-top:10px}
+  .ok{color:var(--verde)}
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 0}
+  .lista{display:grid;gap:10px}
+  .voce{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:var(--carta);border:1px solid var(--linea);padding:10px}
+  .voce img,.voce .vuota{width:64px;height:80px;object-fit:cover;background:#fff;display:block}
+  .voce .nome{font-family:var(--serif);font-size:20px;line-height:1.1}
+  .voce .info{font-size:12px;color:var(--grigio);letter-spacing:.06em}
+  .voce .azioni{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+  .voce select{padding:6px 8px;font-size:13px}
+  .stato-disponibile{color:var(--verde)} .stato-prenotata{color:var(--ruggine)} .stato-venduta{color:var(--grigio)}
+  .foto-griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:8px}
+  .foto-griglia figure{margin:0;background:#fff;border:1px solid var(--linea);position:relative}
+  .foto-griglia img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+  .foto-griglia .comandi{display:flex;justify-content:space-between;padding:3px}
+  .foto-griglia button{border:0;background:none;cursor:pointer;font-size:15px;padding:2px 6px;color:var(--inchiostro)}
+  .foto-griglia .prima{position:absolute;top:4px;left:4px;background:var(--inchiostro);color:var(--carta);font-size:9px;letter-spacing:.12em;padding:2px 5px;text-transform:uppercase}
+  .modifiche{position:sticky;bottom:0;background:var(--inchiostro);color:var(--carta);padding:12px 0;margin-top:30px}
+  .modifiche .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .modifiche .btn{background:var(--ruggine);border-color:var(--ruggine)}
+  .modifiche .btn.chiaro{background:transparent}
+  main{padding-bottom:40px}
+  .brand{white-space:nowrap}
+  @media (max-width:560px){ .brand{font-size:19px} .brand small{display:block;margin:0;font-size:9px} }
+  .nascosto{display:none!important}
+  ol.guida{padding-left:20px;font-size:14px} ol.guida li{margin:4px 0}
+  a{color:var(--ruggine)}
+  @media (max-width:560px){ .voce{grid-template-columns:56px 1fr} .voce .azioni{grid-column:1/-1;flex-direction:row;flex-wrap:wrap} .voce .azioni>*{flex:1} }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">Vintage N°18.08<small>Admin</small></div>
+  <div><a class="btn chiaro piccolo" href="./" target="_blank">Vedi sito</a> <button class="btn chiaro piccolo nascosto" id="esci">Esci</button></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<div class="modifiche nascosto" id="barra-salva"><div class="wrap">
+  <span id="conta">Modifiche non salvate</span>
+  <span><button class="btn chiaro piccolo" id="annulla" style="color:var(--carta);border-color:var(--carta)">Annulla</button> <button class="btn" id="salva">Pubblica sul sito</button></span>
+</div></div>
+
+<script src="dati.js"></script>
+<script>
+(() => {
+  "use strict";
+  const GH = Object.assign({ repo: "", branch: "main", cartella: "sito" }, (window.CONFIG || {}).github || {});
+  const STATI = { disponibile: "Disponibile", venduta: "Esaurita" };
+  const CONDIZIONI = { nuovo: "Nuovo", eccellente: "Eccellente", "molto-buono": "Molto buono", medio: "Medio", discreto: "Discreto" };
+  const app = document.getElementById("app");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+  const percorso = f => (GH.cartella ? GH.cartella.replace(/\/$/, "") + "/" : "") + f;
+
+  // ---------- memoria locale (solo su questo dispositivo) ----------
+  const mem = {
+    get(k){ try { return localStorage.getItem("vn_" + k) || ""; } catch(e){ return ""; } },
+    set(k,v){ try { v ? localStorage.setItem("vn_" + k, v) : localStorage.removeItem("vn_" + k); } catch(e){} }
+  };
+  let token = mem.get("token");
+  if (mem.get("repo")) GH.repo = mem.get("repo");
+
+  // ---------- stato ----------
+  let borse = [];          // catalogo in modifica
+  let originale = "";      // JSON dell'ultima versione pubblicata
+  let nuoveFoto = {};      // percorso -> { dataUrl, base64 }
+  let vista = { tipo: "lista" };
+
+  // ---------- GitHub ----------
+  async function api(metodo, url, corpo){
+    const r = await fetch("https://api.github.com/repos/" + GH.repo + url, {
+      method: metodo,
+      headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+      body: corpo ? JSON.stringify(corpo) : undefined
+    });
+    if (!r.ok) {
+      let msg = r.status + "";
+      try { msg += " " + ((await r.json()).message || ""); } catch(e){}
+      throw new Error(msg);
+    }
+    return r.status === 204 ? null : r.json();
+  }
+  function b64ToText(b64){ const bin = atob(b64.replace(/\n/g, "")); const bytes = Uint8Array.from(bin, c => c.charCodeAt(0)); return new TextDecoder().decode(bytes); }
+
+  async function carica(){
+    const f = await api("GET", "/contents/" + percorso("borse.js") + "?ref=" + encodeURIComponent(GH.branch));
+    const testo = b64ToText(f.content);
+    const i = testo.indexOf("["), j = testo.lastIndexOf("]");
+    borse = JSON.parse(testo.slice(i, j + 1));
+    originale = JSON.stringify(borse);
+    nuoveFoto = {};
+  }
+
+  async function pubblica(messaggio){
+    const ref = await api("GET", "/git/ref/heads/" + GH.branch);
+    const base = ref.object.sha;
+    const commit = await api("GET", "/git/commits/" + base);
+    const albero = [];
+    const usate = new Set(borse.flatMap(b => b.foto || []));
+    for (const [p, f] of Object.entries(nuoveFoto)) {
+      if (!usate.has(p)) continue;
+      const blob = await api("POST", "/git/blobs", { content: f.base64, encoding: "base64" });
+      albero.push({ path: percorso(p), mode: "100644", type: "blob", sha: blob.sha });
+    }
+    const testo = "/* Catalogo: si modifica dalla pagina admin.html (o a mano, rispettando il formato JSON). */\nwindow.BORSE = " + JSON.stringify(borse, null, 2) + ";\n";
+    albero.push({ path: percorso("borse.js"), mode: "100644", type: "blob", content: testo });
+    const t = await api("POST", "/git/trees", { base_tree: commit.tree.sha, tree: albero });
+    const c = await api("POST", "/git/commits", { message: messaggio, tree: t.sha, parents: [base] });
+    await api("PATCH", "/git/refs/heads/" + GH.branch, { sha: c.sha });
+    originale = JSON.stringify(borse);
+    nuoveFoto = {};
+  }
+
+  // ---------- foto: ritaglio 4:5, 960×1200, nel browser ----------
+  async function preparaFoto(file, sfondoBianco){
+    const img = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const W = 960, H = 1200, c = document.createElement("canvas");
+    c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+    if (sfondoBianco) {           // foto intera, centrata su bianco
+      const s = Math.min(W / img.width, H / img.height);
+      const w = img.width * s, h = img.height * s;
+      x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    } else {                      // riempie il riquadro 4:5
+      const s = Math.max(W / img.width, H / img.height);
+      const w = img.width * s, h = img.height * s;
+      x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    }
+    const dataUrl = c.toDataURL("image/jpeg", 0.86);
+    return { dataUrl, base64: dataUrl.split(",")[1] };
+  }
+  const srcFoto = p => nuoveFoto[p] ? nuoveFoto[p].dataUrl : p;
+
+  // ---------- utilità ----------
+  const slugDa = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "articolo";
+  function slugUnico(base, escluso){ let s = base, n = 2; while (borse.some(b => b.slug === s && b !== escluso)) s = base + "-" + n++; return s; }
+  const sporco = () => JSON.stringify(borse) !== originale;
+  function aggiornaBarra(){
+    document.getElementById("barra-salva").classList.toggle("nascosto", !sporco());
+  }
+  window.addEventListener("beforeunload", e => { if (sporco()) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---------- viste ----------
+  function vistaAccesso(errore){
+    document.getElementById("esci").classList.add("nascosto");
+    app.innerHTML = `
+      <h1>Accesso</h1>
+      <p class="nota">Questa pagina è riservata. Per entrare serve la tua chiave GitHub personale: senza la chiave nessuno può modificare il sito. La chiave resta salvata solo su questo dispositivo.</p>
+      <form class="scatola" id="f-accesso">
+        <label>Repository GitHub</label>
+        <input id="repo" value="${esc(GH.repo)}" placeholder="utente/nome-repository" required>
+        <label>Chiave di accesso (token)</label>
+        <input id="token" type="password" autocomplete="off" placeholder="github_pat_…" required>
+        <div style="margin-top:16px"><button class="btn" id="entra">Entra</button></div>
+        ${errore ? `<div class="errore">${esc(errore)}</div>` : ""}
+      </form>
+      <details class="scatola"><summary><b>Come creare la chiave (una volta sola)</b></summary>
+        <ol class="guida">
+          <li>Accedi a GitHub e apri <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+          <li>Nome: <i>Admin Vintage</i>. Scadenza: 1 anno (o quella che preferisci).</li>
+          <li>Repository access → <b>Only select repositories</b> → scegli il repository del sito.</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b>.</li>
+          <li>Clicca <b>Generate token</b>, copia il codice che inizia con <code>github_pat_</code> e incollalo qui sopra.</li>
+        </ol>
+        <p class="nota">Non condividere mai questa chiave. Se la perdi o pensi che qualcuno l'abbia vista, cancellala da GitHub e creane una nuova.</p>
+      </details>`;
+    document.getElementById("f-accesso").addEventListener("submit", async e => {
+      e.preventDefault();
+      const btn = document.getElementById("entra"); btn.disabled = true; btn.textContent = "Accesso…";
+      GH.repo = document.getElementById("repo").value.trim().replace(/^https?:\/\/github\.com\//, "").replace(/\/$/, "");
+      token = document.getElementById("token").value.trim();
+      try {
+        await carica();
+        mem.set("token", token); mem.set("repo", GH.repo);
+        vista = { tipo: "lista" }; disegna();
+      } catch (err) {
+        token = "";
+        vistaAccesso("Accesso non riuscito (" + err.message + "). Controlla il nome del repository e la chiave.");
+      }
+    });
+  }
+
+  function vistaLista(){
+    const filtro = vista.filtro || "tutte";
+    const elenco = borse.map((b, i) => ({ b, i })).reverse()
+      .filter(({ b }) => filtro === "tutte" || b.stato === filtro);
+    app.innerHTML = `
+      <div class="barra"><h1 style="margin:22px 0 6px">Catalogo <span class="nota">(${borse.length} articoli)</span></h1>
+        <button class="btn" id="nuovo">+ Nuovo articolo</button></div>
+      <div class="barra"><select id="filtro" style="max-width:220px">
+        <option value="tutte">Tutti</option>${Object.entries(STATI).map(([k,v]) => `<option value="${k}" ${filtro===k?"selected":""}>${v}</option>`).join("")}
+      </select><span class="nota">Gli articoli in alto sono i più recenti, come sul sito.</span></div>
+      <div class="lista">${elenco.map(({ b, i }) => `
+        <div class="voce">
+          ${b.foto && b.foto[0] ? `<img src="${esc(srcFoto(b.foto[0]))}" alt="">` : `<div class="vuota"></div>`}
+          <div><div class="nome">${esc(b.nome)}</div>
+            <div class="info">${esc(b.prezzo)} · ${esc(CONDIZIONI[b.condizione] || b.condizione)} · <span class="stato-${esc(b.stato)}">${esc(STATI[b.stato] || b.stato)}</span></div></div>
+          <div class="azioni">
+            <select data-stato="${i}">${Object.entries(STATI).map(([k,v]) => `<option value="${k}" ${b.stato===k?"selected":""}>${v}</option>`).join("")}</select>
+            <button class="btn chiaro piccolo" data-modifica="${i}">Modifica</button>
+          </div>
+        </div>`).join("") || `<p class="nota">Nessun articolo.</p>`}
+      </div>`;
+    document.getElementById("nuovo").onclick = () => { vista = { tipo: "scheda", indice: -1 }; disegna(); };
+    document.getElementById("filtro").onchange = e => { vista.filtro = e.target.value; disegna(); };
+    app.querySelectorAll("[data-stato]").forEach(s => s.onchange = () => { borse[+s.dataset.stato].stato = s.value; disegna(); });
+    app.querySelectorAll("[data-modifica]").forEach(b => b.onclick = () => { vista = { tipo: "scheda", indice: +b.dataset.modifica }; disegna(); });
+  }
+
+  function vistaScheda(){
+    const nuovo = vista.indice < 0;
+    const b = vista.bozza || (vista.bozza = nuovo
+      ? { slug: "", nome: "", stato: "disponibile", condizione: "eccellente", prezzo: "", prezzoPrima: "", entrupy: false, foto: [], descrizione: { it: "", sq: "", en: "" }, dettagli: { it: "", sq: "", en: "" } }
+      : JSON.parse(JSON.stringify(borse[vista.indice])));
+    b.descrizione = b.descrizione || { it: "", sq: "" }; b.dettagli = b.dettagli || { it: "", sq: "" };
+    const sel = (obj, val) => Object.entries(obj).map(([k,v]) => `<option value="${k}" ${val===k?"selected":""}>${v}</option>`).join("");
+    app.innerHTML = `
+      <div class="barra"><h1 style="margin:22px 0 6px">${nuovo ? "Nuovo articolo" : "Modifica articolo"}</h1>
+        <button class="btn chiaro piccolo" id="torna">← Torna al catalogo</button></div>
+      <form id="scheda">
+        <div class="scatola">
+          <label>Nome</label><input name="nome" value="${esc(b.nome)}" required placeholder="es. Gucci Soho Chain Shoulder Bag">
+          <div class="riga">
+            <div><label>Marchio</label><input name="marca" list="marche" value="${esc(b.marca || "")}" placeholder="es. Louis Vuitton"><datalist id="marche">${[...new Set(borse.map(x => x.marca).filter(Boolean))].sort().map(m => `<option value="${esc(m)}">`).join("")}</datalist></div>
+            <div><label>Categoria</label><select name="categoria"><option value="borse" ${b.categoria !== "accessori" ? "selected" : ""}>Borse</option><option value="accessori" ${b.categoria === "accessori" ? "selected" : ""}>Accessori</option></select></div>
+          </div>
+          <div class="riga">
+            <div><label>Prezzo</label><input name="prezzo" value="${esc(b.prezzo)}" required placeholder="es. 720€"></div>
+            <div><label>Prezzo retail</label><input name="retail" value="${esc(b.retail || "")}" placeholder="es. 1.750 €"></div>
+            <div><label>Prezzo prima (barrato)</label><input name="prezzoPrima" value="${esc(b.prezzoPrima)}" placeholder="facoltativo"></div>
+            <div><label>Stato</label><select name="stato">${sel(STATI, b.stato)}</select></div>
+            <div><label>Condizione</label><select name="condizione">${sel(CONDIZIONI, b.condizione)}</select></div>
+          </div>
+          <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14px;color:var(--inchiostro)">
+            <input type="checkbox" name="entrupy" style="width:auto" ${b.entrupy ? "checked" : ""}> Certificazione Entrupy inclusa</label>
+        </div>
+        <div class="scatola">
+          <label>Foto <span class="nota" style="text-transform:none;letter-spacing:0">(la prima è la copertina; usa ◀ ▶ per cambiare l'ordine)</span></label>
+          <div class="foto-griglia" id="griglia">${b.foto.map((p, i) => `
+            <figure>${i === 0 ? `<span class="prima">Copertina</span>` : ""}<img src="${esc(srcFoto(p))}" alt="">
+              <div class="comandi"><button type="button" data-sx="${i}" title="Sposta a sinistra">◀</button><button type="button" data-via="${i}" title="Elimina">✕</button><button type="button" data-dx="${i}" title="Sposta a destra">▶</button></div>
+            </figure>`).join("")}</div>
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <label class="btn chiaro piccolo" style="margin:0;color:var(--inchiostro)">+ Aggiungi foto<input type="file" id="file" accept="image/*" multiple hidden></label>
+            <label style="display:flex;gap:6px;align-items:center;margin:0;text-transform:none;letter-spacing:0;font-size:13px"><input type="checkbox" id="intera" style="width:auto" checked> Copertina intera su fondo bianco</label>
+          </div>
+          <p class="nota" id="stato-foto">Le foto vengono ritagliate in formato 4:5 automaticamente. Per scontornare la borsa o togliere aste e cartellini, manda le foto a Claude.</p>
+        </div>
+        <div class="scatola">
+          <label>Descrizione — Italiano</label><textarea name="desc_it">${esc(b.descrizione.it)}</textarea>
+          <label>Descrizione — Shqip</label><textarea name="desc_sq">${esc(b.descrizione.sq)}</textarea>
+          <label>Condizioni / dettagli — Italiano</label><textarea name="det_it" style="min-height:70px">${esc(b.dettagli.it)}</textarea>
+          <label>Condizioni / dettagli — Shqip</label><textarea name="det_sq" style="min-height:70px">${esc(b.dettagli.sq)}</textarea>
+        </div>
+        <div class="barra">
+          ${nuovo ? "<span></span>" : `<button type="button" class="btn rosso piccolo" id="elimina">Elimina articolo</button>`}
+          <span><button type="button" class="btn chiaro" id="annulla-scheda">Annulla</button> <button class="btn">${nuovo ? "Aggiungi al catalogo" : "Conferma modifiche"}</button></span>
+        </div>
+        <div class="errore" id="err-scheda"></div>
+      </form>`;
+    const form = document.getElementById("scheda");
+    const leggi = () => {
+      const d = new FormData(form);
+      b.nome = d.get("nome").trim(); b.prezzo = d.get("prezzo").trim(); b.prezzoPrima = d.get("prezzoPrima").trim();
+      if (d.get("retail").trim()) b.retail = d.get("retail").trim(); else delete b.retail;
+      b.stato = d.get("stato"); b.condizione = d.get("condizione");
+      b.marca = (d.get("marca") || "").trim() || b.nome.split(/ [–-] | /)[0]; b.categoria = d.get("categoria") || "borse";
+      if (d.get("entrupy")) b.entrupy = true; else delete b.entrupy;
+      b.descrizione = { it: d.get("desc_it").trim(), sq: d.get("desc_sq").trim(), en: b.descrizione.en || "" };
+      b.dettagli = { it: d.get("det_it").trim(), sq: d.get("det_sq").trim(), en: b.dettagli.en || "" };
+    };
+    const ridisegna = () => { leggi(); vistaScheda(); };
+    const esci = () => { vista = { tipo: "lista", filtro: vista.filtro }; disegna(); };
+    document.getElementById("torna").onclick = esci;
+    document.getElementById("annulla-scheda").onclick = esci;
+    app.querySelectorAll("[data-sx]").forEach(x => x.onclick = () => { const i = +x.dataset.sx; if (i > 0) { [b.foto[i-1], b.foto[i]] = [b.foto[i], b.foto[i-1]]; ridisegna(); } });
+    app.querySelectorAll("[data-dx]").forEach(x => x.onclick = () => { const i = +x.dataset.dx; if (i < b.foto.length - 1) { [b.foto[i+1], b.foto[i]] = [b.foto[i], b.foto[i+1]]; ridisegna(); } });
+    app.querySelectorAll("[data-via]").forEach(x => x.onclick = () => { b.foto.splice(+x.dataset.via, 1); ridisegna(); });
+    document.getElementById("file").onchange = async e => {
+      leggi();
+      const files = [...e.target.files]; if (!files.length) return;
+      const intera = document.getElementById("intera").checked;
+      document.getElementById("stato-foto").textContent = "Preparo le foto…";
+      const base = slugDa(b.nome || "articolo"), t = Date.now().toString(36);
+      for (let k = 0; k < files.length; k++) {
+        try {
+          const f = await preparaFoto(files[k], intera && b.foto.length === 0);
+          const p = `foto/${base}-${t}-${k + 1}.jpg`;
+          nuoveFoto[p] = f; b.foto.push(p);
+        } catch (err) { alert("Non riesco a leggere la foto " + files[k].name); }
+      }
+      vistaScheda();
+    };
+    const el = document.getElementById("elimina");
+    if (el) el.onclick = () => {
+      if (!confirm("Eliminare «" + b.nome + "» dal catalogo? Potrai ancora annullare prima di pubblicare.")) return;
+      borse.splice(vista.indice, 1); esci();
+    };
+    form.onsubmit = e => {
+      e.preventDefault(); leggi();
+      if (!b.foto.length) { document.getElementById("err-scheda").textContent = "Aggiungi almeno una foto."; return; }
+      if (nuovo) { b.slug = slugUnico(slugDa(b.nome)); borse.push(b); }
+      else borse[vista.indice] = b;
+      esci();
+    };
+  }
+
+  function disegna(){
+    if (!token) return vistaAccesso();
+    document.getElementById("esci").classList.remove("nascosto");
+    if (vista.tipo === "scheda") vistaScheda(); else vistaLista();
+    aggiornaBarra();
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById("esci").onclick = () => {
+    if (sporco() && !confirm("Hai modifiche non pubblicate. Uscire comunque?")) return;
+    mem.set("token", ""); token = ""; borse = []; originale = "[]"; disegna(); aggiornaBarra();
+  };
+  document.getElementById("annulla").onclick = () => {
+    if (!confirm("Annullare tutte le modifiche non pubblicate?")) return;
+    borse = JSON.parse(originale); nuoveFoto = {}; vista = { tipo: "lista" }; disegna();
+  };
+  document.getElementById("salva").onclick = async () => {
+    const btn = document.getElementById("salva"), conta = document.getElementById("conta");
+    btn.disabled = true; conta.textContent = "Pubblicazione in corso…";
+    try {
+      await pubblica("Aggiornamento catalogo dalla pagina admin");
+      conta.textContent = "Pubblicato!";
+      alert("Fatto! Le modifiche saranno visibili sul sito entro 1–2 minuti.");
+      disegna();
+    } catch (err) {
+      conta.textContent = "Errore: " + err.message;
+      alert("Non sono riuscito a pubblicare (" + err.message + "). Le modifiche non sono andate perse: riprova tra poco.");
+    } finally { btn.disabled = false; }
+  };
+
+  // avvio
+  if (token && GH.repo) {
+    app.innerHTML = `<p class="nota" style="margin-top:30px">Carico il catalogo…</p>`;
+    carica().then(disegna).catch(err => { token = ""; mem.set("token", ""); vistaAccesso("Sessione scaduta o chiave non valida (" + err.message + ")."); });
+  } else disegna();
+})();
+</script>
+</body>
+</html>
